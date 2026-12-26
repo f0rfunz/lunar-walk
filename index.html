@@ -122,11 +122,11 @@ vec2 hgt(vec2 p){float e=max(abs(p.x),abs(p.y));float w=smoothstep(440.,500.,e);
 /* Slope, shadow ceiling (height above which the sun is visible) and AO. */
 const F_NORMAL=HEAD+HMAP+`in vec2 uv;out vec4 o;uniform float uHalf,uTexel,uCut;
 /* while baking, the near map's second channel holds the height with cave mouths opened */
-float cutH(vec2 p){vec2 h=hgt(p);return uCut>.5&&max(abs(p.x),abs(p.y))<440.?h.y:h.x;}
+float cutH(vec2 p){if(max(abs(p.x),abs(p.y))<440.){vec2 h=hbl(uHN,p,${HALF}.,${NRES}.);return mix(h.x,h.y,uCut);}return hbl(uHF,p,${FHALF}.,${FRES}.).x;}
 void main(){vec2 p=(uv*2.-1.)*uHalf;float e=uTexel,h=hgt(p).x;
  vec2 g=vec2(hgt(p-vec2(e,0)).x-hgt(p+vec2(e,0)).x,hgt(p-vec2(0,e)).x-hgt(p+vec2(0,e)).x)/(2.*e);
  vec3 n=normalize(vec3(g.x,1.,g.y));vec2 d=normalize(SUN.xz);float tanE=SUN.y/length(SUN.xz),S=-500.,t=e*1.5;
- for(int i=0;i<150;i++){S=max(S,cutH(p+d*t)-t*tanE);t=t*1.035+e*.3;}
+ for(int i=0;i<90;i++){if(S>640.-t*tanE)break;S=max(S,cutH(p+d*t)-t*tanE);t=t*1.06+e*.3;}
  float oc=0.;for(int a=0;a<8;a++){float an=float(a)*.785;vec2 q=vec2(cos(an),sin(an));float m=0.;
   for(int k=1;k<5;k++){float s=e*float(k*k)*1.4;m=max(m,(hgt(p+q*s).x-h)/s);}oc+=m/sqrt(1.+m*m);}
  o=vec4(n.xz,S,clamp(1.-oc/8.*1.15,0.,1.));}`;
