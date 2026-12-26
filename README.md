@@ -1,5 +1,7 @@
 # Lunar Walk
 
+**[Play it here](https://f0rfunz.github.io/lunar-walk/)**
+
 A first-person walk across the Moon that runs in the browser. Cross the regolith, climb down a lava tube to a sunlit crystal chamber, then swim through a flooded passage and out into a hidden lake.
 
 Everything is in `index.html`: no libraries, image files, build step or network requests. Open the file in a browser with WebGL 2 (current Chrome, Edge, Firefox or Safari).
@@ -32,4 +34,4 @@ In `index.html`, `SUN` sets the sun's direction, `WATER` the lake level, `G` gra
 
 ## Hosting
 
-To publish with GitHub Pages, open Settings, then Pages, and deploy from the `main` branch root.
+GitHub Pages serves the root of the `main` branch, so every push updates the live page.
